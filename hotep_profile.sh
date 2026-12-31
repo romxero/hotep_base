@@ -95,3 +95,40 @@ function generatePlaybookDirTree()
 
 
 
+
+
+function createRustProject()
+{
+    local projectName=$1 
+    
+    if ! [ -n ${projectName} ]
+    then 
+        echo "I need a project name"  >&2
+
+        return 1
+
+    fi
+
+    if ! [ -x "$(command -v cargo)" ]; 
+    then
+        echo "Error: rust/cargo stuff not installed." >&2
+        
+        return 1
+    fi
+
+    cargo new ${projectName}
+
+    if [ $? -eq 0 ]
+    then
+      echo "Error creating project with: rust/cargo." >&2
+        return 1
+    fi
+
+    return 0
+
+
+}
+
+# for testing binaries 
+alias mldd="otool -L"
+
